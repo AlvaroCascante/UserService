@@ -11,6 +11,7 @@
 
 # Gradle
 /build/
+.gradle/
 
 # Eclipse
 .classpath
@@ -38,6 +39,7 @@ Thumbs.db
 *.log
 
 # Others
+*.tmp
 *.swp
 *.swo
 
@@ -62,5 +64,7 @@ src/main/java/com/quetoquenana/userservice/service/impl/UtilServiceImpl.java
 
 # Local environment variables (do not commit secrets)
 railway-conf.env
+.env*
+!.env.example
 
 **/pedalpal-qtn-firebase-adminsdk-fbsvc-3defde500c.json

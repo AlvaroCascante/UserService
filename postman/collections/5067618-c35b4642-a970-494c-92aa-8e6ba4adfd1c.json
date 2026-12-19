@@ -710,7 +710,7 @@
 						"header": [
 							{
 								"key": "X-Application-Name",
-								"value": "UserService",
+								"value": "USERSERVIC",
 								"type": "text"
 							}
 						],
@@ -808,7 +808,7 @@
 						"header": [
 							{
 								"key": "X-Application-Name",
-								"value": "UserService",
+								"value": "USERSERVIC",
 								"type": "text"
 							}
 						],
@@ -902,7 +902,7 @@
 						"header": [
 							{
 								"key": "X-Application-Name",
-								"value": "UserService",
+								"value": "USERSERVIC",
 								"type": "text"
 							}
 						],
@@ -2201,7 +2201,7 @@
 						"header": [
 							{
 								"key": "X-Application-Name",
-								"value": "UserService",
+								"value": "USERSERVIC",
 								"type": "text"
 							}
 						],

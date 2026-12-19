@@ -1,0 +1,6624 @@
+{
+  "version": "1.0.0-draft",
+  "cases": [
+    {
+      "id": "T01-google-new",
+      "start": "Google, new verified identity",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/firebase-login",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 404,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 404,
+          "data": {
+            "outcome": "PROFILE_REQUIRED"
+          }
+        }
+      },
+      "action": "Complete Profile",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T01-google-complete",
+      "start": "Google, eligible incomplete profile",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/firebase-registration",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "person": {
+            "idNumber": "SYN-004",
+            "name": "Sam",
+            "lastname": "River"
+          },
+          "nickname": "Sam"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "message": "Success",
+          "errorCode": 0,
+          "data": {
+            "registration": {
+              "user": {
+                "userId": "00000000-0000-4000-8000-000000000004",
+                "idNumber": "SYN-004",
+                "name": "Sam",
+                "lastname": "River",
+                "username": "sam@example.invalid",
+                "nickname": "Sam",
+                "applicationName": "PedalPal",
+                "applicationCode": "PEDPAL"
+              },
+              "tokenResponse": {
+                "accessToken": "demo-access-customer",
+                "refreshToken": "demo-renew-customer",
+                "expiresIn": 3600
+              }
+            }
+          }
+        }
+      },
+      "action": "Open account",
+      "issued": "pair",
+      "effect": "One profile, one USER grant, one session"
+    },
+    {
+      "id": "T01-google-repeat",
+      "start": "Google, same completed profile submitted again",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/firebase-registration",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "person": {
+            "idNumber": "SYN-004",
+            "name": "Sam",
+            "lastname": "River"
+          },
+          "nickname": "Sam"
+        }
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 409,
+          "data": {
+            "outcome": "ALREADY_REGISTERED"
+          }
+        }
+      },
+      "action": "Use customer sign-in",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T01-google-return",
+      "start": "Google, active USER and complete profile",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/firebase-login",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "message": "Success",
+          "errorCode": 0,
+          "data": {
+            "registration": {
+              "user": {
+                "userId": "00000000-0000-4000-8000-000000000004",
+                "idNumber": "SYN-004",
+                "name": "Sam",
+                "lastname": "River",
+                "username": "sam@example.invalid",
+                "nickname": "Sam",
+                "applicationName": "PedalPal",
+                "applicationCode": "PEDPAL"
+              },
+              "tokenResponse": {
+                "accessToken": "demo-access-return",
+                "refreshToken": "demo-renew-return",
+                "expiresIn": 3600
+              }
+            }
+          }
+        }
+      },
+      "action": "Open account",
+      "issued": "pair",
+      "effect": "One new customer session"
+    },
+    {
+      "id": "T01-password-new",
+      "start": "Verified email and password, new verified identity",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/firebase-login",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 404,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 404,
+          "data": {
+            "outcome": "PROFILE_REQUIRED"
+          }
+        }
+      },
+      "action": "Complete Profile",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T01-password-complete",
+      "start": "Verified email and password, eligible incomplete profile",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/firebase-registration",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "person": {
+            "idNumber": "SYN-004",
+            "name": "Sam",
+            "lastname": "River"
+          },
+          "nickname": "Sam"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "message": "Success",
+          "errorCode": 0,
+          "data": {
+            "registration": {
+              "user": {
+                "userId": "00000000-0000-4000-8000-000000000004",
+                "idNumber": "SYN-004",
+                "name": "Sam",
+                "lastname": "River",
+                "username": "sam@example.invalid",
+                "nickname": "Sam",
+                "applicationName": "PedalPal",
+                "applicationCode": "PEDPAL"
+              },
+              "tokenResponse": {
+                "accessToken": "demo-access-customer",
+                "refreshToken": "demo-renew-customer",
+                "expiresIn": 3600
+              }
+            }
+          }
+        }
+      },
+      "action": "Open account",
+      "issued": "pair",
+      "effect": "One profile, one USER grant, one session"
+    },
+    {
+      "id": "T01-password-repeat",
+      "start": "Verified email and password, same completed profile submitted again",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/firebase-registration",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "person": {
+            "idNumber": "SYN-004",
+            "name": "Sam",
+            "lastname": "River"
+          },
+          "nickname": "Sam"
+        }
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 409,
+          "data": {
+            "outcome": "ALREADY_REGISTERED"
+          }
+        }
+      },
+      "action": "Use customer sign-in",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T01-password-return",
+      "start": "Verified email and password, active USER and complete profile",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/firebase-login",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "message": "Success",
+          "errorCode": 0,
+          "data": {
+            "registration": {
+              "user": {
+                "userId": "00000000-0000-4000-8000-000000000004",
+                "idNumber": "SYN-004",
+                "name": "Sam",
+                "lastname": "River",
+                "username": "sam@example.invalid",
+                "nickname": "Sam",
+                "applicationName": "PedalPal",
+                "applicationCode": "PEDPAL"
+              },
+              "tokenResponse": {
+                "accessToken": "demo-access-return",
+                "refreshToken": "demo-renew-return",
+                "expiresIn": 3600
+              }
+            }
+          }
+        }
+      },
+      "action": "Open account",
+      "issued": "pair",
+      "effect": "One new customer session"
+    },
+    {
+      "id": "T01-no-nickname",
+      "start": "Eligible Google customer omits optional nickname",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/firebase-registration",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "person": {
+            "idNumber": "SYN-004",
+            "name": "Sam",
+            "lastname": "River"
+          }
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "message": "Success",
+          "errorCode": 0,
+          "data": {
+            "registration": {
+              "user": {
+                "userId": "00000000-0000-4000-8000-000000000004",
+                "idNumber": "SYN-004",
+                "name": "Sam",
+                "lastname": "River",
+                "username": "sam@example.invalid",
+                "nickname": "",
+                "applicationName": "PedalPal",
+                "applicationCode": "PEDPAL"
+              },
+              "tokenResponse": {
+                "accessToken": "demo-access-customer",
+                "refreshToken": "demo-renew-customer",
+                "expiresIn": 3600
+              }
+            }
+          }
+        }
+      },
+      "action": "Open account",
+      "issued": "pair",
+      "effect": "One profile, one USER grant, one session"
+    },
+    {
+      "id": "T01-missing-idNumber",
+      "start": "Eligible customer omits person.idNumber",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/firebase-registration",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "person": {
+            "name": "Sam",
+            "lastname": "River"
+          },
+          "nickname": "Sam"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 400,
+          "data": {
+            "outcome": "INVALID_INPUT"
+          }
+        }
+      },
+      "action": "Correct the missing person field and resubmit",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T01-missing-name",
+      "start": "Eligible customer omits person.name",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/firebase-registration",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "person": {
+            "idNumber": "SYN-004",
+            "lastname": "River"
+          },
+          "nickname": "Sam"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 400,
+          "data": {
+            "outcome": "INVALID_INPUT"
+          }
+        }
+      },
+      "action": "Correct the missing person field and resubmit",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T01-missing-lastname",
+      "start": "Eligible customer omits person.lastname",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/firebase-registration",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "person": {
+            "idNumber": "SYN-004",
+            "name": "Sam"
+          },
+          "nickname": "Sam"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 400,
+          "data": {
+            "outcome": "INVALID_INPUT"
+          }
+        }
+      },
+      "action": "Correct the missing person field and resubmit",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T02-invalid-login",
+      "start": "invalid Firebase identity",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/firebase-login",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "INVALID_CREDENTIALS"
+          }
+        }
+      },
+      "action": "Retry sign-in",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T02-invalid-register",
+      "start": "invalid Firebase identity",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/firebase-registration",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "person": {
+            "idNumber": "SYN-004",
+            "name": "Sam",
+            "lastname": "River"
+          },
+          "nickname": "Sam"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "INVALID_CREDENTIALS"
+          }
+        }
+      },
+      "action": "Retry sign-in",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T02-expired-login",
+      "start": "expired Firebase identity",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/firebase-login",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "INVALID_CREDENTIALS"
+          }
+        }
+      },
+      "action": "Retry sign-in",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T02-expired-register",
+      "start": "expired Firebase identity",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/firebase-registration",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "person": {
+            "idNumber": "SYN-004",
+            "name": "Sam",
+            "lastname": "River"
+          },
+          "nickname": "Sam"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "INVALID_CREDENTIALS"
+          }
+        }
+      },
+      "action": "Retry sign-in",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T02-revoked-login",
+      "start": "revoked Firebase identity",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/firebase-login",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "INVALID_CREDENTIALS"
+          }
+        }
+      },
+      "action": "Retry sign-in",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T02-revoked-register",
+      "start": "revoked Firebase identity",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/firebase-registration",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "person": {
+            "idNumber": "SYN-004",
+            "name": "Sam",
+            "lastname": "River"
+          },
+          "nickname": "Sam"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "INVALID_CREDENTIALS"
+          }
+        }
+      },
+      "action": "Retry sign-in",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T02-disabled-login",
+      "start": "disabled Firebase identity",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/firebase-login",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T02-disabled-register",
+      "start": "disabled Firebase identity",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/firebase-registration",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "person": {
+            "idNumber": "SYN-004",
+            "name": "Sam",
+            "lastname": "River"
+          },
+          "nickname": "Sam"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T02-wrong-project-login",
+      "start": "wrong-project Firebase identity",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/firebase-login",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "INVALID_CREDENTIALS"
+          }
+        }
+      },
+      "action": "Retry sign-in",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T02-wrong-project-register",
+      "start": "wrong-project Firebase identity",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/firebase-registration",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "person": {
+            "idNumber": "SYN-004",
+            "name": "Sam",
+            "lastname": "River"
+          },
+          "nickname": "Sam"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "INVALID_CREDENTIALS"
+          }
+        }
+      },
+      "action": "Retry sign-in",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T02-unverified-login",
+      "start": "unverified Firebase identity",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/firebase-login",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T02-unverified-register",
+      "start": "unverified Firebase identity",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/firebase-registration",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "person": {
+            "idNumber": "SYN-004",
+            "name": "Sam",
+            "lastname": "River"
+          },
+          "nickname": "Sam"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T02-suspended-membership",
+      "start": "suspended customer membership with missing profile",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/firebase-login",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T02-revoked-membership",
+      "start": "revoked customer membership with missing profile",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/firebase-login",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T02-verifier-register",
+      "start": "Firebase verifier unavailable before an identity decision",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/firebase-registration",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "person": {
+            "idNumber": "SYN-004",
+            "name": "Sam",
+            "lastname": "River"
+          },
+          "nickname": "Sam"
+        }
+      },
+      "response": {
+        "status": 503,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 503,
+          "data": {
+            "outcome": "TEMPORARY_FAILURE"
+          }
+        }
+      },
+      "action": "Preserve any current session and retry later",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T02-conflict-register",
+      "start": "Verified project and UID conflict with existing ownership evidence",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/firebase-registration",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "person": {
+            "idNumber": "SYN-004",
+            "name": "Sam",
+            "lastname": "River"
+          },
+          "nickname": "Sam"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop and request ownership review",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T02-verifier-login",
+      "start": "Firebase verifier unavailable before an identity decision",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/firebase-login",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 503,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 503,
+          "data": {
+            "outcome": "TEMPORARY_FAILURE"
+          }
+        }
+      },
+      "action": "Preserve any current session and retry later",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T02-conflict-login",
+      "start": "Verified project and UID conflict with existing ownership evidence",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/firebase-login",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop and request ownership review",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T02-suspended-register-membership",
+      "start": "suspended USER grant with missing profile",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/firebase-registration",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "person": {
+            "idNumber": "SYN-004",
+            "name": "Sam",
+            "lastname": "River"
+          },
+          "nickname": "Sam"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T02-revoked-register-membership",
+      "start": "revoked USER grant with missing profile",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/firebase-registration",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "person": {
+            "idNumber": "SYN-004",
+            "name": "Sam",
+            "lastname": "River"
+          },
+          "nickname": "Sam"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T03-local-customer",
+      "start": "Valid local credential",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Basic demo-local"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T03-USERSERVIC-login",
+      "start": "Firebase for restricted app",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/firebase-login",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Bearer demo-firebase"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T03-USERSERVIC-register",
+      "start": "Firebase for restricted app",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/firebase-registration",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Bearer demo-firebase",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "person": {
+            "idNumber": "SYN-004",
+            "name": "Sam",
+            "lastname": "River"
+          },
+          "nickname": "Sam"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T03-PEDSTORE-login",
+      "start": "Firebase for restricted app",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/firebase-login",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-firebase"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T03-PEDSTORE-register",
+      "start": "Firebase for restricted app",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/firebase-registration",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-firebase",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "person": {
+            "idNumber": "SYN-004",
+            "name": "Sam",
+            "lastname": "River"
+          },
+          "nickname": "Sam"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T03-missing-login",
+      "start": "Otherwise valid, missing",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/firebase-login",
+        "headers": {
+          "Authorization": "Bearer demo-firebase"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 400,
+          "data": {
+            "outcome": "INVALID_INPUT"
+          }
+        }
+      },
+      "action": "Correct request",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T03-missing-register",
+      "start": "Otherwise valid, missing",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/firebase-registration",
+        "headers": {
+          "Authorization": "Bearer demo-firebase",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "person": {
+            "idNumber": "SYN-004",
+            "name": "Sam",
+            "lastname": "River"
+          },
+          "nickname": "Sam"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 400,
+          "data": {
+            "outcome": "INVALID_INPUT"
+          }
+        }
+      },
+      "action": "Correct request",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T03-missing-refresh",
+      "start": "Same bearer refresh proof as T12-corrected, required application header omitted",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "Authorization": "Bearer demo-renew-1"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 400,
+          "data": {
+            "outcome": "INVALID_INPUT"
+          }
+        }
+      },
+      "action": "Correct request",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T03-missing-select",
+      "start": "Otherwise valid, missing",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/admin/select",
+        "headers": {
+          "Authorization": "Bearer demo-selector"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 400,
+          "data": {
+            "outcome": "INVALID_INPUT"
+          }
+        }
+      },
+      "action": "Correct request",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T03-blank-login",
+      "start": "Otherwise valid, blank",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/firebase-login",
+        "headers": {
+          "X-Application-Name": "",
+          "Authorization": "Bearer demo-firebase"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 400,
+          "data": {
+            "outcome": "INVALID_INPUT"
+          }
+        }
+      },
+      "action": "Correct request",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T03-blank-register",
+      "start": "Otherwise valid, blank",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/firebase-registration",
+        "headers": {
+          "X-Application-Name": "",
+          "Authorization": "Bearer demo-firebase",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "person": {
+            "idNumber": "SYN-004",
+            "name": "Sam",
+            "lastname": "River"
+          },
+          "nickname": "Sam"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 400,
+          "data": {
+            "outcome": "INVALID_INPUT"
+          }
+        }
+      },
+      "action": "Correct request",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T03-blank-refresh",
+      "start": "Otherwise valid, blank",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "",
+          "Authorization": "Bearer demo-renew-1"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 400,
+          "data": {
+            "outcome": "INVALID_INPUT"
+          }
+        }
+      },
+      "action": "Correct request",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T03-blank-select",
+      "start": "Otherwise valid, blank",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/admin/select",
+        "headers": {
+          "X-Application-Name": "",
+          "Authorization": "Bearer demo-selector"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 400,
+          "data": {
+            "outcome": "INVALID_INPUT"
+          }
+        }
+      },
+      "action": "Correct request",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T03-unknown-login",
+      "start": "Otherwise valid, unknown",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/firebase-login",
+        "headers": {
+          "X-Application-Name": "UNKNOWN",
+          "Authorization": "Bearer demo-firebase"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T03-unknown-register",
+      "start": "Otherwise valid, unknown",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/firebase-registration",
+        "headers": {
+          "X-Application-Name": "UNKNOWN",
+          "Authorization": "Bearer demo-firebase",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "person": {
+            "idNumber": "SYN-004",
+            "name": "Sam",
+            "lastname": "River"
+          },
+          "nickname": "Sam"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T03-unknown-refresh",
+      "start": "Otherwise valid, unknown",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "UNKNOWN",
+          "Authorization": "Bearer demo-renew-1"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T03-unknown-select",
+      "start": "Otherwise valid, unknown",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/admin/select",
+        "headers": {
+          "X-Application-Name": "UNKNOWN",
+          "Authorization": "Bearer demo-selector"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T03-inactive-login",
+      "start": "Otherwise valid, inactive",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/firebase-login",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T03-inactive-register",
+      "start": "Otherwise valid, inactive",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/firebase-registration",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "person": {
+            "idNumber": "SYN-004",
+            "name": "Sam",
+            "lastname": "River"
+          },
+          "nickname": "Sam"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T03-inactive-refresh",
+      "start": "Otherwise valid, inactive",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-renew-1"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T03-inactive-select",
+      "start": "Otherwise valid, inactive",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/admin/select",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-selector"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T03-no-sign-in-policy-login",
+      "start": "Otherwise valid, no-sign-in-policy",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/firebase-login",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T03-no-sign-in-policy-register",
+      "start": "Otherwise valid, no-sign-in-policy",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/firebase-registration",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "person": {
+            "idNumber": "SYN-004",
+            "name": "Sam",
+            "lastname": "River"
+          },
+          "nickname": "Sam"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T03-no-sign-in-policy-refresh",
+      "start": "Otherwise valid, no-sign-in-policy",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-renew-1"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T03-no-sign-in-policy-select",
+      "start": "Otherwise valid, no-sign-in-policy",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/admin/select",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-selector"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T03-no-enrollment-policy-login",
+      "start": "Otherwise valid, no-enrollment-policy",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/firebase-login",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T03-no-enrollment-policy-register",
+      "start": "Otherwise valid, no-enrollment-policy",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/firebase-registration",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "person": {
+            "idNumber": "SYN-004",
+            "name": "Sam",
+            "lastname": "River"
+          },
+          "nickname": "Sam"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T03-no-enrollment-policy-refresh",
+      "start": "Otherwise valid, no-enrollment-policy",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-renew-1"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T03-no-enrollment-policy-select",
+      "start": "Otherwise valid, no-enrollment-policy",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/admin/select",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-selector"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T04-create",
+      "start": "Verified SYSTEM, new app",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Bearer demo-system",
+          "Content-Type": "application/json",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": {
+          "name": "PedalPalStore",
+          "code": "PEDSTORE",
+          "signInPolicy": "LOCAL",
+          "enrollmentPolicy": "INVITATION",
+          "adminEmail": "admin@example.invalid",
+          "technicianMfa": "OPTIONAL"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "outcome": "APPLICATION_CREATED",
+          "code": "PEDSTORE",
+          "roles": [
+            "ADMIN",
+            "TECHNICIAN"
+          ],
+          "adminInvitation": "PENDING"
+        }
+      },
+      "action": "Show pending invitation",
+      "issued": "none",
+      "effect": "Create app, two roles and one pending ADMIN invitation"
+    },
+    {
+      "id": "T04-customer-app",
+      "start": "Verified SYSTEM, new customer app",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Bearer demo-system",
+          "Content-Type": "application/json",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": {
+          "name": "PedalPal",
+          "code": "PEDPAL",
+          "signInPolicy": "FIREBASE",
+          "enrollmentPolicy": "PUBLIC",
+          "adminEmail": "admin@example.invalid"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "outcome": "APPLICATION_CREATED",
+          "code": "PEDPAL",
+          "roles": [
+            "ADMIN",
+            "USER"
+          ],
+          "adminInvitation": "PENDING"
+        }
+      },
+      "action": "Show pending invitation",
+      "issued": "none",
+      "effect": "Create app, two roles and one pending ADMIN invitation"
+    },
+    {
+      "id": "T04-email",
+      "start": "Invalid administrator email",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Bearer demo-system",
+          "Content-Type": "application/json",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": {
+          "name": "PedalPalStore",
+          "code": "PEDSTORE",
+          "signInPolicy": "LOCAL",
+          "enrollmentPolicy": "INVITATION",
+          "adminEmail": "broken",
+          "technicianMfa": "OPTIONAL"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 400,
+          "data": {
+            "outcome": "INVALID_INPUT"
+          }
+        }
+      },
+      "action": "Correct request",
+      "issued": "none",
+      "effect": "No partial application, role or invitation"
+    },
+    {
+      "id": "T04-duplicate",
+      "start": "SYSTEM submits an application code already in use",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Bearer demo-system",
+          "Content-Type": "application/json",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": {
+          "name": "PedalPalStore",
+          "code": "PEDSTORE",
+          "signInPolicy": "LOCAL",
+          "enrollmentPolicy": "INVITATION",
+          "adminEmail": "admin@example.invalid",
+          "technicianMfa": "OPTIONAL"
+        }
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 409,
+          "data": {
+            "outcome": "CODE_IN_USE"
+          }
+        }
+      },
+      "action": "Choose another code",
+      "issued": "none",
+      "effect": "No partial application, role or invitation"
+    },
+    {
+      "id": "T04-policy",
+      "start": "Missing sign-in policy",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Bearer demo-system",
+          "Content-Type": "application/json",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": {
+          "name": "PedalPalStore",
+          "code": "PEDSTORE",
+          "enrollmentPolicy": "INVITATION",
+          "adminEmail": "admin@example.invalid",
+          "technicianMfa": "OPTIONAL"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 400,
+          "data": {
+            "outcome": "INVALID_INPUT"
+          }
+        }
+      },
+      "action": "Correct request",
+      "issued": "none",
+      "effect": "No partial application, role or invitation"
+    },
+    {
+      "id": "T04-missing-enrollment",
+      "start": "SYSTEM submits no enrollment policy",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Bearer demo-system",
+          "Content-Type": "application/json",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": {
+          "name": "PedalPalStore",
+          "code": "PEDSTORE",
+          "adminEmail": "admin@example.invalid",
+          "technicianMfa": "OPTIONAL",
+          "signInPolicy": "LOCAL"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 400,
+          "data": {
+            "outcome": "INVALID_INPUT"
+          }
+        }
+      },
+      "action": "Correct request",
+      "issued": "none",
+      "effect": "No partial application, role or invitation"
+    },
+    {
+      "id": "T04-unauthorized",
+      "start": "Application administrator without a SYSTEM grant",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Bearer demo-admin-store",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "name": "PedalPalStore",
+          "code": "PEDSTORE",
+          "signInPolicy": "LOCAL",
+          "enrollmentPolicy": "INVITATION",
+          "adminEmail": "admin@example.invalid",
+          "technicianMfa": "OPTIONAL"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No partial application, role or invitation"
+    },
+    {
+      "id": "T04-appoint",
+      "start": "One active ADMIN",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications/PEDSTORE/invitations",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Bearer demo-system",
+          "Content-Type": "application/json",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": {
+          "email": "next@example.invalid",
+          "role": "ADMIN"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "outcome": "INVITED",
+          "invitationId": "i2"
+        }
+      },
+      "action": "Show pending invitation",
+      "issued": "none",
+      "effect": "First ADMIN retained, second pending until activation"
+    },
+    {
+      "id": "T04-last-absent",
+      "start": "Only one administrator has been appointed",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/applications/PEDSTORE/admins/a1",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Bearer demo-system",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 409,
+          "data": {
+            "outcome": "LAST_ADMIN"
+          }
+        }
+      },
+      "action": "Activate another administrator first",
+      "issued": "none",
+      "effect": "All grants and sessions unchanged"
+    },
+    {
+      "id": "T04-last-pending",
+      "start": "Only other ADMIN is pending",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/applications/PEDSTORE/admins/a1",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Bearer demo-system",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 409,
+          "data": {
+            "outcome": "LAST_ADMIN"
+          }
+        }
+      },
+      "action": "Activate another administrator first",
+      "issued": "none",
+      "effect": "All grants and sessions unchanged"
+    },
+    {
+      "id": "T04-last-suspended",
+      "start": "Only other ADMIN is suspended",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/applications/PEDSTORE/admins/a1",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Bearer demo-system",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 409,
+          "data": {
+            "outcome": "LAST_ADMIN"
+          }
+        }
+      },
+      "action": "Activate another administrator first",
+      "issued": "none",
+      "effect": "All grants and sessions unchanged"
+    },
+    {
+      "id": "T04-last-revoked",
+      "start": "Only other ADMIN is revoked",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/applications/PEDSTORE/admins/a1",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Bearer demo-system",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 409,
+          "data": {
+            "outcome": "LAST_ADMIN"
+          }
+        }
+      },
+      "action": "Activate another administrator first",
+      "issued": "none",
+      "effect": "All grants and sessions unchanged"
+    },
+    {
+      "id": "T04-last-other-app",
+      "start": "Second administrator is active only in a different application",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/applications/PEDSTORE/admins/a1",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Bearer demo-system",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 409,
+          "data": {
+            "outcome": "LAST_ADMIN"
+          }
+        }
+      },
+      "action": "Activate another administrator first",
+      "issued": "none",
+      "effect": "All grants and sessions unchanged"
+    },
+    {
+      "id": "T04-remove",
+      "start": "Two active ADMINs, a1 has only inherited technician rights",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/applications/PEDSTORE/admins/a1",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Bearer demo-system",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 204,
+        "body": null
+      },
+      "action": "Refresh administrators",
+      "issued": "none",
+      "effect": "Remove a1 and inherited technician rights, no technician grant created. a2 retains ADMIN."
+    },
+    {
+      "id": "T04-race",
+      "start": "Two active administrators. A simultaneous request already removed a1 while a2 was active",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/applications/PEDSTORE/admins/a2",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Bearer demo-system",
+          "X-Action-Proof": "demo-fresh-second"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 409,
+          "data": {
+            "outcome": "LAST_ADMIN"
+          }
+        }
+      },
+      "action": "Activate another administrator first",
+      "issued": "none",
+      "effect": "a2 remains active"
+    },
+    {
+      "id": "T04-deny-removal",
+      "start": "ADMIN tries removing a peer",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/applications/PEDSTORE/admins/a1",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-admin-store"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T04-grant-ADMIN",
+      "start": "ADMIN requests forbidden grant",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications/PEDSTORE/invitations",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-admin-store",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "email": "sam@example.invalid",
+          "role": "ADMIN"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T04-grant-SYSTEM",
+      "start": "ADMIN requests forbidden grant",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications/PEDSTORE/invitations",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-admin-store",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "email": "sam@example.invalid",
+          "role": "SYSTEM"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T04-self",
+      "start": "ADMIN attempts self-elevation",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications/PEDSTORE/invitations",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-admin-store",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "role": "SYSTEM",
+          "email": "admin@example.invalid"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T04-cross",
+      "start": "ADMIN for another app",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications/PEDSTORE/invitations",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-admin-other",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "email": "sam@example.invalid",
+          "role": "TECHNICIAN"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T04-technician",
+      "start": "TECHNICIAN tries to invite staff",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications/PEDSTORE/invitations",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-tech",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "email": "sam@example.invalid",
+          "role": "TECHNICIAN"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T04-invite",
+      "start": "ADMIN with fresh proof",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications/PEDSTORE/invitations",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-admin-store",
+          "Content-Type": "application/json",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": {
+          "email": "sam@example.invalid",
+          "role": "TECHNICIAN"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "outcome": "INVITED",
+          "invitationId": "i1"
+        }
+      },
+      "action": "Show pending invitation",
+      "issued": "none",
+      "effect": "One technician invitation"
+    },
+    {
+      "id": "T04-work-assigned",
+      "start": "ADMIN only, assigned location context",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/admin/select",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-selector"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "accessToken": "demo-access-admin-assigned",
+          "refreshToken": "demo-renew-admin-assigned",
+          "expiresIn": 3600
+        }
+      },
+      "action": "Open selected app",
+      "issued": "pair",
+      "effect": "Technician work allowed at assigned location"
+    },
+    {
+      "id": "T04-work-unassigned",
+      "start": "ADMIN only, unassigned location context",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/admin/select",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-selector"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "accessToken": "demo-access-admin-unassigned",
+          "refreshToken": "demo-renew-admin-unassigned",
+          "expiresIn": 3600
+        }
+      },
+      "action": "Open selected app",
+      "issued": "pair",
+      "effect": "Technician work denied despite valid ADMIN session"
+    },
+    {
+      "id": "T04-work-customer-app",
+      "start": "ADMIN of PedalPal where TECHNICIAN is unavailable",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/admin/select",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-selector"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "accessToken": "demo-access-admin-customer-app",
+          "refreshToken": "demo-renew-admin-customer-app",
+          "expiresIn": 3600
+        }
+      },
+      "action": "Open selected app",
+      "issued": "pair",
+      "effect": "No TECHNICIAN role exists in this application. No technician rights inherited."
+    },
+    {
+      "id": "T04-accepted-before-mfa",
+      "start": "After T05-admin-successor, a2 has accepted but has not enrolled in MFA",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/applications/PEDSTORE/admins/a1",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Bearer demo-system",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 204,
+        "body": null
+      },
+      "action": "Refresh administrators",
+      "issued": "none",
+      "effect": "Remove a1, count a2 as ACTIVE, no session for a2 before verification and selection"
+    },
+    {
+      "id": "T04-retain-technician",
+      "start": "Two active ADMINs, a1 had an independent active TECHNICIAN grant before promotion",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/applications/PEDSTORE/admins/a1",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Bearer demo-system",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 204,
+        "body": null
+      },
+      "action": "Refresh administrators",
+      "issued": "none",
+      "effect": "End ADMIN rights of a1 only. Independent TECHNICIAN grant remains active. a2 retains ADMIN."
+    },
+    {
+      "id": "T04-code-min",
+      "start": "Verified SYSTEM, unused name and code, submitted code length test",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Bearer demo-system",
+          "Content-Type": "application/json",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": {
+          "name": "PedalPalStore",
+          "code": "A",
+          "signInPolicy": "LOCAL",
+          "enrollmentPolicy": "INVITATION",
+          "adminEmail": "admin@example.invalid",
+          "technicianMfa": "OPTIONAL"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "outcome": "APPLICATION_CREATED",
+          "code": "A",
+          "roles": [
+            "ADMIN",
+            "TECHNICIAN"
+          ],
+          "adminInvitation": "PENDING"
+        }
+      },
+      "action": "Show pending invitation",
+      "issued": "none",
+      "effect": "Create app, two roles and one pending ADMIN invitation"
+    },
+    {
+      "id": "T04-code-max",
+      "start": "Verified SYSTEM, unused name and code, submitted code length test",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Bearer demo-system",
+          "Content-Type": "application/json",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": {
+          "name": "PedalPalStore",
+          "code": "ABCDEFGHIJ",
+          "signInPolicy": "LOCAL",
+          "enrollmentPolicy": "INVITATION",
+          "adminEmail": "admin@example.invalid",
+          "technicianMfa": "OPTIONAL"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "outcome": "APPLICATION_CREATED",
+          "code": "ABCDEFGHIJ",
+          "roles": [
+            "ADMIN",
+            "TECHNICIAN"
+          ],
+          "adminInvitation": "PENDING"
+        }
+      },
+      "action": "Show pending invitation",
+      "issued": "none",
+      "effect": "Create app, two roles and one pending ADMIN invitation"
+    },
+    {
+      "id": "T04-code-blank",
+      "start": "Verified SYSTEM, unused name and code, submitted code length test",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Bearer demo-system",
+          "Content-Type": "application/json",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": {
+          "name": "PedalPalStore",
+          "code": " ",
+          "signInPolicy": "LOCAL",
+          "enrollmentPolicy": "INVITATION",
+          "adminEmail": "admin@example.invalid",
+          "technicianMfa": "OPTIONAL"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 400,
+          "data": {
+            "outcome": "INVALID_INPUT"
+          }
+        }
+      },
+      "action": "Correct request",
+      "issued": "none",
+      "effect": "No partial application, role or invitation"
+    },
+    {
+      "id": "T04-code-long",
+      "start": "Verified SYSTEM, unused name and code, submitted code length test",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Bearer demo-system",
+          "Content-Type": "application/json",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": {
+          "name": "PedalPalStore",
+          "code": "ABCDEFGHIJK",
+          "signInPolicy": "LOCAL",
+          "enrollmentPolicy": "INVITATION",
+          "adminEmail": "admin@example.invalid",
+          "technicianMfa": "OPTIONAL"
+        }
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 400,
+          "data": {
+            "outcome": "INVALID_INPUT"
+          }
+        }
+      },
+      "action": "Correct request",
+      "issued": "none",
+      "effect": "No partial application, role or invitation"
+    },
+    {
+      "id": "T04-duplicate-name",
+      "start": "SYSTEM creates an app with an existing name and unused code",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Bearer demo-system",
+          "Content-Type": "application/json",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": {
+          "name": "PedalPalStore",
+          "code": "ALTSTORE",
+          "signInPolicy": "LOCAL",
+          "enrollmentPolicy": "INVITATION",
+          "adminEmail": "admin@example.invalid",
+          "technicianMfa": "OPTIONAL"
+        }
+      },
+      "response": {
+        "status": 409,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 409,
+          "data": {
+            "outcome": "NAME_IN_USE"
+          }
+        }
+      },
+      "action": "Choose another name",
+      "issued": "none",
+      "effect": "No partial application, role or invitation"
+    },
+    {
+      "id": "T05-new",
+      "start": "Verified recipient, new local identity",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/invitations/accept",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "invitation": "demo-invite",
+          "newPassword": "demo-new"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "outcome": "ACTIVATED",
+          "nextStep": "STAFF_SIGN_IN"
+        }
+      },
+      "action": "Start local sign-in",
+      "issued": "none",
+      "effect": "Consume invitation and create one active membership"
+    },
+    {
+      "id": "T05-existing",
+      "start": "Invitation address verified, existing local account confirmed",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/invitations/accept",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Basic demo-local",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "invitation": "demo-invite"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "outcome": "ACTIVATED",
+          "nextStep": "STAFF_SIGN_IN"
+        }
+      },
+      "action": "Start local sign-in",
+      "issued": "none",
+      "effect": "Activate once without changing password"
+    },
+    {
+      "id": "T05-admin",
+      "start": "First designated ADMIN with address proof",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/invitations/accept",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "invitation": "demo-invite",
+          "newPassword": "demo-new"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "outcome": "ACTIVATED",
+          "nextStep": "ADMIN_SIGN_IN"
+        }
+      },
+      "action": "Start administrator sign-in",
+      "issued": "none",
+      "effect": "Active grant, MFA still required"
+    },
+    {
+      "id": "T05-expired",
+      "start": "expired invitation",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/invitations/accept",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "invitation": "demo-invite",
+          "newPassword": "demo-new"
+        }
+      },
+      "response": {
+        "status": 410,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 410,
+          "data": {
+            "outcome": "LINK_INVALID"
+          }
+        }
+      },
+      "action": "Request a new link",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T05-used",
+      "start": "used invitation",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/invitations/accept",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "invitation": "demo-invite",
+          "newPassword": "demo-new"
+        }
+      },
+      "response": {
+        "status": 410,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 410,
+          "data": {
+            "outcome": "LINK_INVALID"
+          }
+        }
+      },
+      "action": "Request a new link",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T05-cancelled",
+      "start": "cancelled invitation",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/invitations/accept",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "invitation": "demo-invite",
+          "newPassword": "demo-new"
+        }
+      },
+      "response": {
+        "status": 410,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 410,
+          "data": {
+            "outcome": "LINK_INVALID"
+          }
+        }
+      },
+      "action": "Request a new link",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T05-superseded",
+      "start": "superseded invitation",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/invitations/accept",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "invitation": "demo-invite",
+          "newPassword": "demo-new"
+        }
+      },
+      "response": {
+        "status": 410,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 410,
+          "data": {
+            "outcome": "LINK_INVALID"
+          }
+        }
+      },
+      "action": "Request a new link",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T05-wrong-app",
+      "start": "wrong-app invitation",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/invitations/accept",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "invitation": "demo-invite",
+          "newPassword": "demo-new"
+        }
+      },
+      "response": {
+        "status": 410,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 410,
+          "data": {
+            "outcome": "LINK_INVALID"
+          }
+        }
+      },
+      "action": "Request a new link",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T05-concurrent-loser",
+      "start": "Same invitation accepted twice concurrently. T05-new already activated the membership",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/invitations/accept",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "invitation": "demo-invite",
+          "newPassword": "demo-new"
+        }
+      },
+      "response": {
+        "status": 410,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 410,
+          "data": {
+            "outcome": "LINK_INVALID"
+          }
+        }
+      },
+      "action": "Request a new link",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T05-resend",
+      "start": "Pending technician invitation",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications/PEDSTORE/invitations/i1/resend",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-admin-store",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "outcome": "INVITED",
+          "invitationId": "i3"
+        }
+      },
+      "action": "Show replacement",
+      "issued": "none",
+      "effect": "Supersede i1"
+    },
+    {
+      "id": "T05-resend-denied",
+      "start": "Technician attempts resend",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications/PEDSTORE/invitations/i1/resend",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-tech"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T05-cancel",
+      "start": "Pending technician invitation",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/applications/PEDSTORE/invitations/i1",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-admin-store",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 204,
+        "body": null
+      },
+      "action": "Refresh list",
+      "issued": "none",
+      "effect": "Cancel i1 only"
+    },
+    {
+      "id": "T05-cancel-denied",
+      "start": "Technician attempts cancellation",
+      "request": {
+        "method": "DELETE",
+        "path": "/api/applications/PEDSTORE/invitations/i1",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-tech"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T05-admin-successor",
+      "start": "Invited second ADMIN accepts a PEDSTORE invitation with address proof before enrolling in MFA",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/invitations/accept",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "invitation": "demo-invite",
+          "newPassword": "demo-new"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "outcome": "ACTIVATED",
+          "nextStep": "ADMIN_SIGN_IN"
+        }
+      },
+      "action": "Start administrator sign-in",
+      "issued": "none",
+      "effect": "Successor counts as ACTIVE for removal, no administrative session until MFA and selection"
+    },
+    {
+      "id": "T05-delivery-failed",
+      "start": "Authorized technician invitation, mail delivery fails after commit",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications/PEDSTORE/invitations",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-admin-store",
+          "Content-Type": "application/json",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": {
+          "email": "sam@example.invalid",
+          "role": "TECHNICIAN"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "outcome": "INVITED",
+          "invitationId": "i1"
+        }
+      },
+      "action": "Show pending invitation",
+      "issued": "none",
+      "effect": "Keep one PENDING invitation i1 without access. Delivery failed after creation"
+    },
+    {
+      "id": "T05-delivery-retry",
+      "start": "After T05-delivery-failed, authorized ADMIN retries delivery with new proof",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications/PEDSTORE/invitations/i1/resend",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-admin-store",
+          "X-Action-Proof": "demo-retry"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "outcome": "INVITED",
+          "invitationId": "i3"
+        }
+      },
+      "action": "Show replacement",
+      "issued": "none",
+      "effect": "Replace i1 with i3. Only one usable invitation and no additional grant"
+    },
+    {
+      "id": "T05-before-expiry",
+      "start": "Verified new technician, 86399 seconds after issue",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/invitations/accept",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "invitation": "demo-invite",
+          "newPassword": "demo-new"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "outcome": "ACTIVATED",
+          "nextStep": "STAFF_SIGN_IN"
+        }
+      },
+      "action": "Start local sign-in",
+      "issued": "none",
+      "effect": "Consume invitation and create one active membership"
+    },
+    {
+      "id": "T05-at-expiry",
+      "start": "Same invitation and proof at exactly 86400 seconds after issue",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/invitations/accept",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "invitation": "demo-invite",
+          "newPassword": "demo-new"
+        }
+      },
+      "response": {
+        "status": 410,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 410,
+          "data": {
+            "outcome": "LINK_INVALID"
+          }
+        }
+      },
+      "action": "Request a new link",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T06-optional",
+      "start": "Active technician, optional and off",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Basic demo-local"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "accessToken": "demo-access-tech",
+          "refreshToken": "demo-renew-tech",
+          "expiresIn": 3600
+        }
+      },
+      "action": "Open assigned stores",
+      "issued": "pair",
+      "effect": "One technician session"
+    },
+    {
+      "id": "T06-admin-ENROLL",
+      "start": "admin, no factor",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/admin/login",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Basic demo-local"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "outcome": "MFA_REQUIRED",
+          "challengeId": "demo-challenge",
+          "nextStep": "ENROLL",
+          "expiresIn": 300
+        }
+      },
+      "action": "Set up a factor",
+      "issued": "none",
+      "effect": "Create limited challenge only"
+    },
+    {
+      "id": "T06-admin-VERIFY",
+      "start": "admin, enrolled",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/admin/login",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Basic demo-local"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "outcome": "MFA_REQUIRED",
+          "challengeId": "demo-challenge",
+          "nextStep": "VERIFY",
+          "expiresIn": 300
+        }
+      },
+      "action": "Enter proof",
+      "issued": "none",
+      "effect": "Create limited challenge only"
+    },
+    {
+      "id": "T06-admin-credentials",
+      "start": "Incorrect administrator password",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/admin/login",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Basic demo-local"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "INVALID_CREDENTIALS"
+          }
+        }
+      },
+      "action": "Retry sign-in",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T06-system-ENROLL",
+      "start": "system, no factor",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Basic demo-local"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "outcome": "MFA_REQUIRED",
+          "challengeId": "demo-challenge",
+          "nextStep": "ENROLL",
+          "expiresIn": 300
+        }
+      },
+      "action": "Set up a factor",
+      "issued": "none",
+      "effect": "Create limited challenge only"
+    },
+    {
+      "id": "T06-system-VERIFY",
+      "start": "system, enrolled",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Basic demo-local"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "outcome": "MFA_REQUIRED",
+          "challengeId": "demo-challenge",
+          "nextStep": "VERIFY",
+          "expiresIn": 300
+        }
+      },
+      "action": "Enter proof",
+      "issued": "none",
+      "effect": "Create limited challenge only"
+    },
+    {
+      "id": "T06-required-tech-ENROLL",
+      "start": "required-tech, no factor",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Basic demo-local"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "outcome": "MFA_REQUIRED",
+          "challengeId": "demo-challenge",
+          "nextStep": "ENROLL",
+          "expiresIn": 300
+        }
+      },
+      "action": "Set up a factor",
+      "issued": "none",
+      "effect": "Create limited challenge only"
+    },
+    {
+      "id": "T06-required-tech-VERIFY",
+      "start": "required-tech, enrolled",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Basic demo-local"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "outcome": "MFA_REQUIRED",
+          "challengeId": "demo-challenge",
+          "nextStep": "VERIFY",
+          "expiresIn": 300
+        }
+      },
+      "action": "Enter proof",
+      "issued": "none",
+      "effect": "Create limited challenge only"
+    },
+    {
+      "id": "T06-opted-in-tech-VERIFY",
+      "start": "opted-in-tech, enrolled",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Basic demo-local"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "outcome": "MFA_REQUIRED",
+          "challengeId": "demo-challenge",
+          "nextStep": "VERIFY",
+          "expiresIn": 300
+        }
+      },
+      "action": "Enter proof",
+      "issued": "none",
+      "effect": "Create limited challenge only"
+    },
+    {
+      "id": "T06-enroll",
+      "start": "Verified onboarding challenge",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/mfa/enroll",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "challengeId": "demo-challenge"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "outcome": "MFA_REQUIRED",
+          "nextStep": "CONFIRM",
+          "challengeId": "demo-challenge",
+          "expiresIn": 240,
+          "setup": "demo-setup"
+        }
+      },
+      "action": "Confirm factor",
+      "issued": "none",
+      "effect": "Pending enrollment"
+    },
+    {
+      "id": "T06-enroll-denied",
+      "start": "Expired challenge",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/mfa/enroll",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "challengeId": "demo-challenge"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "CHALLENGE_INVALID"
+          }
+        }
+      },
+      "action": "Restart verification",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T06-confirm",
+      "start": "ADMIN enrollment in progress",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/mfa/confirm",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "challengeId": "demo-challenge",
+          "proof": "demo-factor"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "outcome": "APPLICATION_SELECTION_REQUIRED",
+          "selectionRef": "demo-selector",
+          "expiresIn": 900,
+          "applications": [
+            "PEDPAL",
+            "PEDSTORE"
+          ],
+          "recoveryCodes": [
+            "demo-backup"
+          ]
+        }
+      },
+      "action": "Save recovery codes once and select application",
+      "issued": "none",
+      "effect": "Activate factor and issue selector only"
+    },
+    {
+      "id": "T06-confirm-denied",
+      "start": "Invalid proof on confirmation",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/mfa/confirm",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "challengeId": "demo-challenge",
+          "proof": "demo-factor"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "CHALLENGE_INVALID"
+          }
+        }
+      },
+      "action": "Restart verification",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T06-verified",
+      "start": "ADMIN of two active applications",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/mfa/verify",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "challengeId": "demo-challenge",
+          "proof": "demo-factor"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "outcome": "APPLICATION_SELECTION_REQUIRED",
+          "selectionRef": "demo-selector",
+          "expiresIn": 900,
+          "applications": [
+            "PEDPAL",
+            "PEDSTORE"
+          ]
+        }
+      },
+      "action": "Choose application",
+      "issued": "none",
+      "effect": "Verified selector only"
+    },
+    {
+      "id": "T06-no-mfa-admin",
+      "start": "Local ADMIN without an independent technician grant tries direct store login",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Basic demo-local"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T06-verified-SYSTEM",
+      "start": "SYSTEM with valid MFA proof for platform login",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/mfa/verify",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "challengeId": "demo-challenge",
+          "proof": "demo-factor"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "accessToken": "demo-access-SYSTEM",
+          "refreshToken": "demo-renew-SYSTEM",
+          "expiresIn": 3600
+        }
+      },
+      "action": "Open authorized application",
+      "issued": "pair",
+      "effect": "One session for SYSTEM"
+    },
+    {
+      "id": "T06-verified-TECHNICIAN",
+      "start": "Technician with required MFA, valid challenge",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/mfa/verify",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "challengeId": "demo-challenge",
+          "proof": "demo-factor"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "accessToken": "demo-access-TECHNICIAN",
+          "refreshToken": "demo-renew-TECHNICIAN",
+          "expiresIn": 3600
+        }
+      },
+      "action": "Open authorized application",
+      "issued": "pair",
+      "effect": "One session for TECHNICIAN"
+    },
+    {
+      "id": "T06-confirm-technician",
+      "start": "Completing technician factor setup",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/mfa/confirm",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "challengeId": "demo-challenge",
+          "proof": "demo-factor"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "accessToken": "demo-access-TECHNICIAN",
+          "refreshToken": "demo-renew-TECHNICIAN",
+          "expiresIn": 3600,
+          "recoveryCodes": [
+            "demo-backup"
+          ]
+        }
+      },
+      "action": "Save recovery codes once and open assigned stores",
+      "issued": "pair",
+      "effect": "Activate factor and open one technician session"
+    },
+    {
+      "id": "T06-invalid",
+      "start": "invalid verification",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/mfa/verify",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "challengeId": "demo-challenge",
+          "proof": "demo-invalid"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "CHALLENGE_INVALID"
+          }
+        }
+      },
+      "action": "Restart verification",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T06-expired",
+      "start": "expired verification",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/mfa/verify",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "challengeId": "demo-challenge",
+          "proof": "demo-factor"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "CHALLENGE_INVALID"
+          }
+        }
+      },
+      "action": "Restart verification",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T06-replayed",
+      "start": "replayed verification",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/mfa/verify",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "challengeId": "demo-challenge",
+          "proof": "demo-factor"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "CHALLENGE_INVALID"
+          }
+        }
+      },
+      "action": "Restart verification",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T06-wrong-subject",
+      "start": "wrong-subject verification",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/mfa/verify",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "challengeId": "demo-challenge",
+          "proof": "demo-factor"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "CHALLENGE_INVALID"
+          }
+        }
+      },
+      "action": "Restart verification",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T06-wrong-purpose",
+      "start": "wrong-purpose verification",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/mfa/verify",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "challengeId": "demo-challenge",
+          "proof": "demo-factor"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "CHALLENGE_INVALID"
+          }
+        }
+      },
+      "action": "Restart verification",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T06-wrong-app",
+      "start": "wrong-app verification",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/mfa/verify",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "challengeId": "demo-challenge",
+          "proof": "demo-factor"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "CHALLENGE_INVALID"
+          }
+        }
+      },
+      "action": "Restart verification",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T06-revoked-during-check",
+      "start": "revoked-during-check verification",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/mfa/verify",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "challengeId": "demo-challenge",
+          "proof": "demo-factor"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T06-no-eligible-apps",
+      "start": "no-eligible-apps verification",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/mfa/verify",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "challengeId": "demo-challenge",
+          "proof": "demo-factor"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T06-limit",
+      "start": "Sixth attempt after five failed checks in 900 seconds",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/mfa/verify",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "challengeId": "demo-challenge",
+          "proof": "demo-factor"
+        }
+      },
+      "response": {
+        "status": 429,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 429,
+          "data": {
+            "outcome": "RATE_LIMITED"
+          }
+        },
+        "headers": {
+          "Retry-After": "900"
+        }
+      },
+      "action": "Wait for Retry-After",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T06-promoted",
+      "start": "Former technician now requires ADMIN verification",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-renew-1"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "REAUTH_REQUIRED"
+          }
+        }
+      },
+      "action": "Start administrator sign-in",
+      "issued": "none",
+      "effect": "No role upgrade"
+    },
+    {
+      "id": "T06-stale",
+      "start": "SYSTEM with stale action proof",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Bearer demo-system",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "name": "PedalPalStore",
+          "code": "PEDSTORE",
+          "signInPolicy": "LOCAL",
+          "enrollmentPolicy": "INVITATION",
+          "adminEmail": "admin@example.invalid",
+          "technicianMfa": "OPTIONAL"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "outcome": "MFA_REQUIRED",
+          "challengeId": "demo-challenge",
+          "nextStep": "VERIFY_ACTION",
+          "expiresIn": 300
+        }
+      },
+      "action": "Verify action",
+      "issued": "none",
+      "effect": "Challenge only, no application created"
+    },
+    {
+      "id": "T06-action",
+      "start": "Verified action-bound challenge",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/mfa/verify",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Bearer demo-system",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "challengeId": "demo-challenge",
+          "proof": "demo-factor"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "outcome": "ACTION_VERIFIED",
+          "actionProof": "demo-fresh",
+          "expiresIn": 300
+        }
+      },
+      "action": "Retry bound action once",
+      "issued": "none",
+      "effect": "Issue one-use proof only"
+    },
+    {
+      "id": "T06-action-denied",
+      "start": "Different target from action challenge",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/mfa/verify",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Bearer demo-system",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "challengeId": "demo-challenge",
+          "proof": "demo-factor"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "CHALLENGE_INVALID"
+          }
+        }
+      },
+      "action": "Restart verification",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T06-select",
+      "start": "After T06-verified",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/admin/select",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-selector"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "accessToken": "demo-access-admin-customer",
+          "refreshToken": "demo-renew-admin-customer",
+          "expiresIn": 3600
+        }
+      },
+      "action": "Open PedalPal administration",
+      "issued": "pair",
+      "effect": "One PEDPAL ADMIN session only"
+    },
+    {
+      "id": "T06-switch",
+      "start": "After T06-select within verification window. ADMIN of both products",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/admin/select",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-selector"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "accessToken": "demo-access-admin-store",
+          "refreshToken": "demo-renew-admin-store",
+          "expiresIn": 3600
+        }
+      },
+      "action": "Open PedalPalStore administration",
+      "issued": "pair",
+      "effect": "Two separate sessions, one sign-in, no repeated MFA"
+    },
+    {
+      "id": "T06-unknown-selection",
+      "start": "Application outside verified choices",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/admin/select",
+        "headers": {
+          "X-Application-Name": "OTHER",
+          "Authorization": "Bearer demo-selector"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T06-expired-selector",
+      "start": "15 minutes after administrator verification",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/admin/select",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-selector"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "REAUTH_REQUIRED"
+          }
+        }
+      },
+      "action": "Repeat administrator sign-in and MFA",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T06-revoked-choice",
+      "start": "Grant removed since list displayed",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/admin/select",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-selector"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T06-wrong-purpose-selector",
+      "start": "Selection proof used as access",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications/PEDSTORE/invitations",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-selector",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "email": "sam@example.invalid",
+          "role": "TECHNICIAN"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "INVALID_CREDENTIALS"
+          }
+        }
+      },
+      "action": "Retry sign-in",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T06-wrong-admin-role",
+      "start": "Verified technician only, no ADMIN grant, otherwise eligible local sign-in",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/admin/login",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Basic demo-local"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T06-scope-STOREA-STOREA",
+      "start": "Same person administers STOREA and STOREB, both allow technician invitations. Use STOREA credentials on STOREA.",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications/STOREA/invitations",
+        "headers": {
+          "X-Application-Name": "STOREA",
+          "Authorization": "Bearer demo-admin-STOREA",
+          "Content-Type": "application/json",
+          "X-Action-Proof": "demo-fresh-STOREA"
+        },
+        "body": {
+          "email": "sam@example.invalid",
+          "role": "TECHNICIAN"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "outcome": "INVITED",
+          "invitationId": "i1"
+        }
+      },
+      "action": "Show pending invitation",
+      "issued": "none",
+      "effect": "One pending invitation in STOREA"
+    },
+    {
+      "id": "T06-scope-STOREB-STOREA",
+      "start": "Same person administers STOREA and STOREB, both allow technician invitations. Use STOREB credentials on STOREA.",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications/STOREA/invitations",
+        "headers": {
+          "X-Application-Name": "STOREA",
+          "Authorization": "Bearer demo-admin-STOREB",
+          "Content-Type": "application/json",
+          "X-Action-Proof": "demo-fresh-STOREA"
+        },
+        "body": {
+          "email": "sam@example.invalid",
+          "role": "TECHNICIAN"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T06-scope-STOREA-STOREB",
+      "start": "Same person administers STOREA and STOREB, both allow technician invitations. Use STOREA credentials on STOREB.",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications/STOREB/invitations",
+        "headers": {
+          "X-Application-Name": "STOREB",
+          "Authorization": "Bearer demo-admin-STOREA",
+          "Content-Type": "application/json",
+          "X-Action-Proof": "demo-fresh-STOREB"
+        },
+        "body": {
+          "email": "sam@example.invalid",
+          "role": "TECHNICIAN"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T06-scope-STOREB-STOREB",
+      "start": "Same person administers STOREA and STOREB, both allow technician invitations. Use STOREB credentials on STOREB.",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications/STOREB/invitations",
+        "headers": {
+          "X-Application-Name": "STOREB",
+          "Authorization": "Bearer demo-admin-STOREB",
+          "Content-Type": "application/json",
+          "X-Action-Proof": "demo-fresh-STOREB"
+        },
+        "body": {
+          "email": "sam@example.invalid",
+          "role": "TECHNICIAN"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "outcome": "INVITED",
+          "invitationId": "i1"
+        }
+      },
+      "action": "Show pending invitation",
+      "issued": "none",
+      "effect": "One pending invitation in STOREB"
+    },
+    {
+      "id": "T06-before-expiry",
+      "start": "ADMIN verifies a fresh challenge at 299 seconds",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/mfa/verify",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "challengeId": "demo-challenge",
+          "proof": "demo-factor"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "outcome": "APPLICATION_SELECTION_REQUIRED",
+          "selectionRef": "demo-selector",
+          "expiresIn": 900,
+          "applications": [
+            "PEDPAL",
+            "PEDSTORE"
+          ]
+        }
+      },
+      "action": "Choose application",
+      "issued": "none",
+      "effect": "Verified selector only"
+    },
+    {
+      "id": "T06-at-expiry",
+      "start": "ADMIN presents the same valid factor at 300 seconds from challenge issue",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/mfa/verify",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "challengeId": "demo-challenge",
+          "proof": "demo-factor"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "CHALLENGE_INVALID"
+          }
+        }
+      },
+      "action": "Restart verification",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T06-limit-across",
+      "start": "Two failures on one challenge and three on the next for the same subject within 900 seconds. New challenge issued",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/mfa/verify",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "challengeId": "demo-third",
+          "proof": "demo-factor"
+        }
+      },
+      "response": {
+        "status": 429,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 429,
+          "data": {
+            "outcome": "RATE_LIMITED"
+          }
+        },
+        "headers": {
+          "Retry-After": "900"
+        }
+      },
+      "action": "Wait for Retry-After",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T06-consumed-action",
+      "start": "Authorized SYSTEM reuses the consumed proof after T04-create",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Authorization": "Bearer demo-system",
+          "Content-Type": "application/json",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": {
+          "name": "PedalPalStore",
+          "code": "PEDSTORE",
+          "signInPolicy": "LOCAL",
+          "enrollmentPolicy": "INVITATION",
+          "adminEmail": "admin@example.invalid",
+          "technicianMfa": "OPTIONAL"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "outcome": "MFA_REQUIRED",
+          "challengeId": "demo-challenge",
+          "nextStep": "VERIFY_ACTION",
+          "expiresIn": 300
+        }
+      },
+      "action": "Verify action",
+      "issued": "none",
+      "effect": "Challenge only. No second application or invitation"
+    },
+    {
+      "id": "T06-last-switch",
+      "start": "After T06-select, switch 899 seconds after verification",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/admin/select",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-selector"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "accessToken": "demo-access-admin-store",
+          "refreshToken": "demo-renew-admin-store",
+          "expiresIn": 3600
+        }
+      },
+      "action": "Open PedalPalStore administration",
+      "issued": "pair",
+      "effect": "Two separate sessions, one sign-in, no repeated MFA"
+    },
+    {
+      "id": "T06-deadline",
+      "start": "After T06-last-switch, select at the original 900 second deadline",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/admin/select",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-selector"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "REAUTH_REQUIRED"
+          }
+        }
+      },
+      "action": "Repeat administrator sign-in and MFA",
+      "issued": "none",
+      "effect": "No new session. Existing sessions unaffected"
+    },
+    {
+      "id": "T07-inactive-login",
+      "start": "inactive global account",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Basic demo-local"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T07-inactive-refresh",
+      "start": "inactive global account",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-renew-1"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T07-blocked-login",
+      "start": "blocked global account",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Basic demo-local"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T07-blocked-refresh",
+      "start": "blocked global account",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-renew-1"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T07-absent-login",
+      "start": "absent staff membership",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Basic demo-local"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T07-absent-refresh",
+      "start": "absent staff membership",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-renew-1"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T07-suspended-login",
+      "start": "suspended staff membership",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Basic demo-local"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T07-suspended-refresh",
+      "start": "suspended staff membership",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-renew-1"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T07-revoked-login",
+      "start": "revoked staff membership",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Basic demo-local"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T07-revoked-refresh",
+      "start": "revoked staff membership",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-renew-1"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T07-roleless-login",
+      "start": "roleless staff membership",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Basic demo-local"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T07-roleless-refresh",
+      "start": "roleless staff membership",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-renew-1"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T07-wrong-password",
+      "start": "wrong-password",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Basic demo-local"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "INVALID_CREDENTIALS"
+          }
+        }
+      },
+      "action": "Retry sign-in",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T07-unknown-user",
+      "start": "unknown-user",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Basic demo-local"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "INVALID_CREDENTIALS"
+          }
+        }
+      },
+      "action": "Retry sign-in",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T07-pending",
+      "start": "Verified staff with pending grant",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Basic demo-local"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "outcome": "ACTIVATION_REQUIRED"
+        }
+      },
+      "action": "Open invitation",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T08-email",
+      "start": "Address matches existing customer, no customer proof",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/invitations/accept",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "invitation": "demo-invite",
+          "newPassword": "demo-new"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T08-link",
+      "start": "Valid invitation and independent customer proof",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/invitations/accept",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "invitation": "demo-invite",
+          "newPassword": "demo-new",
+          "identityProof": "demo-customer-proof"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "outcome": "ACTIVATED",
+          "nextStep": "STAFF_SIGN_IN"
+        }
+      },
+      "action": "Start local sign-in",
+      "issued": "none",
+      "effect": "One person, independent local and Firebase identities"
+    },
+    {
+      "id": "T08-link-denied",
+      "start": "Incorrect proof of customer identity",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/invitations/accept",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "invitation": "demo-invite",
+          "newPassword": "demo-new",
+          "identityProof": "demo-invalid"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T08-firebase",
+      "start": "After link, verified existing customer",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/firebase-login",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "message": "Success",
+          "errorCode": 0,
+          "data": {
+            "registration": {
+              "user": {
+                "userId": "00000000-0000-4000-8000-000000000004",
+                "idNumber": "SYN-004",
+                "name": "Sam",
+                "lastname": "River",
+                "username": "sam@example.invalid",
+                "nickname": "Sam",
+                "applicationName": "PedalPal",
+                "applicationCode": "PEDPAL"
+              },
+              "tokenResponse": {
+                "accessToken": "demo-access-return",
+                "refreshToken": "demo-renew-return",
+                "expiresIn": 3600
+              }
+            }
+          }
+        }
+      },
+      "action": "Open account",
+      "issued": "pair",
+      "effect": "Independent PEDPAL USER session"
+    },
+    {
+      "id": "T08-tech",
+      "start": "Same person, activated technician with optional MFA off",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Basic demo-local"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "accessToken": "demo-access-tech",
+          "refreshToken": "demo-renew-tech",
+          "expiresIn": 3600
+        }
+      },
+      "action": "Open assigned stores",
+      "issued": "pair",
+      "effect": "Separate PEDSTORE session, customer session preserved"
+    },
+    {
+      "id": "T08-suspend",
+      "start": "ACTIVE technician membership and active customer session",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications/PEDSTORE/technicians/m1/suspend",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-admin-store",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 204,
+        "body": null
+      },
+      "action": "Refresh staff list",
+      "issued": "none",
+      "effect": "Block staff access only"
+    },
+    {
+      "id": "T08-suspend-denied",
+      "start": "TECHNICIAN tries to change access",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications/PEDSTORE/technicians/m1/suspend",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-tech"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T08-reinstate",
+      "start": "SUSPENDED technician membership and active customer session",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications/PEDSTORE/technicians/m1/reinstate",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-admin-store",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 204,
+        "body": null
+      },
+      "action": "Refresh staff list",
+      "issued": "none",
+      "effect": "Allow new staff sign-in"
+    },
+    {
+      "id": "T08-reinstate-denied",
+      "start": "TECHNICIAN tries to change access",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications/PEDSTORE/technicians/m1/reinstate",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-tech"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T08-revoke",
+      "start": "ACTIVE technician membership and active customer session",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications/PEDSTORE/technicians/m1/revoke",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-admin-store",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 204,
+        "body": null
+      },
+      "action": "Refresh staff list",
+      "issued": "none",
+      "effect": "End staff sessions and links, keep customer and other app sessions"
+    },
+    {
+      "id": "T08-revoke-denied",
+      "start": "TECHNICIAN tries to change access",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications/PEDSTORE/technicians/m1/revoke",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-tech"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T08-reinvite",
+      "start": "After T08-revoke, app ADMIN invites the same employee again with fresh proof",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications/PEDSTORE/invitations",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-admin-store",
+          "Content-Type": "application/json",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": {
+          "email": "sam@example.invalid",
+          "role": "TECHNICIAN"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "outcome": "INVITED",
+          "invitationId": "i4"
+        }
+      },
+      "action": "Show pending invitation",
+      "issued": "none",
+      "effect": "One fresh PENDING invitation. Previous proof and sessions remain invalid"
+    },
+    {
+      "id": "T08-reinvite-denied",
+      "start": "After T08-revoke, a technician tries to reinvite the employee",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications/PEDSTORE/invitations",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-tech",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "email": "sam@example.invalid",
+          "role": "TECHNICIAN"
+        }
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T08-rejoin",
+      "start": "After T08-reinvite, the existing employee verifies the address and local account",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/invitations/accept",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Basic demo-local",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "invitation": "demo-fresh-i4"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "outcome": "ACTIVATED",
+          "nextStep": "STAFF_SIGN_IN"
+        }
+      },
+      "action": "Start local sign-in",
+      "issued": "none",
+      "effect": "New ACTIVE grant. Old sessions remain closed. Customer identity preserved"
+    },
+    {
+      "id": "T09-known",
+      "start": "known address",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/forgot-password",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "username": "known@example.invalid"
+        }
+      },
+      "response": {
+        "status": 204,
+        "body": null
+      },
+      "action": "Show generic acknowledgement",
+      "issued": "none",
+      "effect": "Send single-use reset link, keep existing password and sessions"
+    },
+    {
+      "id": "T09-unknown",
+      "start": "unknown address",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/forgot-password",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "username": "unknown@example.invalid"
+        }
+      },
+      "response": {
+        "status": 204,
+        "body": null
+      },
+      "action": "Show generic acknowledgement",
+      "issued": "none",
+      "effect": "No credential created"
+    },
+    {
+      "id": "T09-firebase-only",
+      "start": "firebase-only address",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/forgot-password",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "username": "firebase-only@example.invalid"
+        }
+      },
+      "response": {
+        "status": 204,
+        "body": null
+      },
+      "action": "Show generic acknowledgement",
+      "issued": "none",
+      "effect": "No credential created"
+    },
+    {
+      "id": "T09-reset-required",
+      "start": "Verified local credential in RESET",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/login",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Basic demo-local"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "outcome": "RESET_REQUIRED"
+        }
+      },
+      "action": "Start local recovery",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T09-confirm",
+      "start": "Valid local reset, suspended membership",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/reset/confirm",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "resetProof": "demo-reset",
+          "newPassword": "demo-new"
+        }
+      },
+      "response": {
+        "status": 204,
+        "body": null
+      },
+      "action": "Sign in again",
+      "issued": "none",
+      "effect": "End prior local sessions and reset links. Preserve customer session, MFA and suspension"
+    },
+    {
+      "id": "T09-success",
+      "start": "Eligible local reset while local and customer sessions active",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/reset/confirm",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "resetProof": "demo-reset",
+          "newPassword": "demo-new"
+        }
+      },
+      "response": {
+        "status": 204,
+        "body": null
+      },
+      "action": "Sign in again",
+      "issued": "none",
+      "effect": "End prior local sessions and unused reset links. Customer remains signed in and MFA still required"
+    },
+    {
+      "id": "T09-expired",
+      "start": "expired reset proof",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/reset/confirm",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "resetProof": "demo-reset",
+          "newPassword": "demo-new"
+        }
+      },
+      "response": {
+        "status": 410,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 410,
+          "data": {
+            "outcome": "LINK_INVALID"
+          }
+        }
+      },
+      "action": "Request a new link",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T09-reused",
+      "start": "reused reset proof",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/reset/confirm",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "resetProof": "demo-reset",
+          "newPassword": "demo-new"
+        }
+      },
+      "response": {
+        "status": 410,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 410,
+          "data": {
+            "outcome": "LINK_INVALID"
+          }
+        }
+      },
+      "action": "Request a new link",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T09-wrong-user",
+      "start": "wrong-user reset proof",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/reset/confirm",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "resetProof": "demo-reset",
+          "newPassword": "demo-new"
+        }
+      },
+      "response": {
+        "status": 410,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 410,
+          "data": {
+            "outcome": "LINK_INVALID"
+          }
+        }
+      },
+      "action": "Request a new link",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T09-limit",
+      "start": "Recovery attempt limit reached",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/forgot-password",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "username": "sam@example.invalid"
+        }
+      },
+      "response": {
+        "status": 429,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 429,
+          "data": {
+            "outcome": "RATE_LIMITED"
+          }
+        },
+        "headers": {
+          "Retry-After": "900"
+        }
+      },
+      "action": "Wait for Retry-After",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T09-backup",
+      "start": "Valid unused backup code",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/mfa/recover",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "challengeId": "demo-challenge",
+          "backupCode": "demo-backup"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "outcome": "MFA_REQUIRED",
+          "challengeId": "demo-replacement-enrollment",
+          "nextStep": "ENROLL",
+          "expiresIn": 300
+        }
+      },
+      "action": "Replace factor and verify",
+      "issued": "none",
+      "effect": "Consume backup, authorize setup only"
+    },
+    {
+      "id": "T09-backup-invalid",
+      "start": "Invalid backup code",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/mfa/recover",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "challengeId": "demo-challenge",
+          "backupCode": "demo-backup"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "CHALLENGE_INVALID"
+          }
+        }
+      },
+      "action": "Restart verification",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T09-before-expiry",
+      "start": "Eligible account with active customer and local sessions, 899 seconds after reset link issuance",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/reset/confirm",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "resetProof": "demo-reset",
+          "newPassword": "demo-new"
+        }
+      },
+      "response": {
+        "status": 204,
+        "body": null
+      },
+      "action": "Sign in again",
+      "issued": "none",
+      "effect": "End prior local sessions and unused reset links. Customer remains signed in and MFA still required"
+    },
+    {
+      "id": "T09-at-expiry",
+      "start": "Same proof at exactly 900 seconds after reset link issuance",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/reset/confirm",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "resetProof": "demo-reset",
+          "newPassword": "demo-new"
+        }
+      },
+      "response": {
+        "status": 410,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 410,
+          "data": {
+            "outcome": "LINK_INVALID"
+          }
+        }
+      },
+      "action": "Request a new link",
+      "issued": "none",
+      "effect": "All previous sessions, password, MFA and grants unchanged"
+    },
+    {
+      "id": "T09-backup-spent",
+      "start": "After T09-backup, submit the same spent backup code",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/mfa/recover",
+        "headers": {
+          "X-Application-Name": "USERSERVIC",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "challengeId": "demo-challenge",
+          "backupCode": "demo-backup"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "CHALLENGE_INVALID"
+          }
+        }
+      },
+      "action": "Restart verification",
+      "issued": "none",
+      "effect": "No replacement authorization. All prior sessions remain unchanged"
+    },
+    {
+      "id": "T10-winner",
+      "start": "Current PEDSTORE administrator session. First of two renewals using the same credential",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-renew-1"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "accessToken": "demo-access-2",
+          "refreshToken": "demo-renew-2",
+          "expiresIn": 3600
+        }
+      },
+      "action": "Replace credentials only while the session remains open. Discard a late pair after SESSION_EXPIRED",
+      "issued": "pair",
+      "effect": "Issue one pair with current roles. T10-concurrent-loser then ends the session regardless of response order"
+    },
+    {
+      "id": "T10-concurrent-loser",
+      "start": "Second simultaneous renewal arrives after T10-winner consumed the same credential",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-renew-1"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "SESSION_EXPIRED"
+          }
+        }
+      },
+      "action": "Clear only this session and sign in",
+      "issued": "none",
+      "effect": "End affected family including successor, preserve unrelated sessions"
+    },
+    {
+      "id": "T10-replay",
+      "start": "An already consumed renewal credential is presented again",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-renew-1"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "SESSION_EXPIRED"
+          }
+        }
+      },
+      "action": "Clear only this session and sign in",
+      "issued": "none",
+      "effect": "End affected family including successor, preserve unrelated sessions"
+    },
+    {
+      "id": "T10-expired",
+      "start": "The selected session has expired",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-renew-1"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "SESSION_EXPIRED"
+          }
+        }
+      },
+      "action": "Clear only this session and sign in",
+      "issued": "none",
+      "effect": "No new session"
+    },
+    {
+      "id": "T10-after-logout",
+      "start": "The selected session has already been closed",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-renew-1"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "SESSION_EXPIRED"
+          }
+        }
+      },
+      "action": "Clear only this session and sign in",
+      "issued": "none",
+      "effect": "No new session"
+    },
+    {
+      "id": "T10-malformed",
+      "start": "Malformed renewal credential",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-malformed"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "INVALID_CREDENTIALS"
+          }
+        }
+      },
+      "action": "Retry sign-in",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T10-access-token",
+      "start": "Access credential presented in place of a renewal credential",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-access-token"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "INVALID_CREDENTIALS"
+          }
+        }
+      },
+      "action": "Retry sign-in",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T10-selector",
+      "start": "Administrator selection reference presented instead of a renewal credential",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-selector"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "INVALID_CREDENTIALS"
+          }
+        }
+      },
+      "action": "Retry sign-in",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T10-wrong-app",
+      "start": "Refresh issued for PEDSTORE",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-renew-1"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T10-logout-first",
+      "start": "First logout of an active application session",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/logout",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-renew-1"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 204,
+        "body": null
+      },
+      "action": "Clear selected session",
+      "issued": "none",
+      "effect": "Selected session closed. Others unaffected"
+    },
+    {
+      "id": "T10-logout-repeat",
+      "start": "Repeat logout of the same closed application session",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/logout",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-renew-1"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 204,
+        "body": null
+      },
+      "action": "Clear selected session",
+      "issued": "none",
+      "effect": "Selected session closed. Others unaffected"
+    },
+    {
+      "id": "T10-logout-denied",
+      "start": "Wrong app for logout",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/logout",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-renew-1"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T10-reject-successor-access",
+      "start": "After T10-concurrent-loser, try the access credential returned by T10-winner",
+      "request": {
+        "method": "POST",
+        "path": "/api/applications/PEDSTORE/invitations",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-access-2",
+          "Content-Type": "application/json",
+          "X-Action-Proof": "demo-fresh"
+        },
+        "body": {
+          "email": "sam@example.invalid",
+          "role": "TECHNICIAN"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "SESSION_EXPIRED"
+          }
+        }
+      },
+      "action": "Clear only this session and sign in",
+      "issued": "none",
+      "effect": "Session stays closed. No invitation or new session. Unrelated sessions unaffected"
+    },
+    {
+      "id": "T10-reject-successor-refresh",
+      "start": "After T10-concurrent-loser, try the refresh credential returned by T10-winner",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-renew-2"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "SESSION_EXPIRED"
+          }
+        }
+      },
+      "action": "Clear only this session and sign in",
+      "issued": "none",
+      "effect": "Session stays closed. No invitation or new session. Unrelated sessions unaffected"
+    },
+    {
+      "id": "T10-admin-logout",
+      "start": "After T06-switch, both ADMIN sessions are open and the shared selector has time remaining",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/logout",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-renew-admin-store"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 204,
+        "body": null
+      },
+      "action": "Clear the PEDSTORE session and discard its shared selector",
+      "issued": "none",
+      "effect": "PEDSTORE session closed and demo-selector invalidated. PEDPAL session stays active"
+    },
+    {
+      "id": "T10-admin-logout-repeat",
+      "start": "Repeat T10-admin-logout with the same credential",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/logout",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-renew-admin-store"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 204,
+        "body": null
+      },
+      "action": "Clear the PEDSTORE session and discard its shared selector",
+      "issued": "none",
+      "effect": "No further changes. PEDPAL session stays active"
+    },
+    {
+      "id": "T10-admin-closed",
+      "start": "After T10-admin-logout-repeat, attempt to renew the closed PEDSTORE session",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-renew-admin-store"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "SESSION_EXPIRED"
+          }
+        }
+      },
+      "action": "Clear only this session and sign in",
+      "issued": "none",
+      "effect": "No new session"
+    },
+    {
+      "id": "T10-reselect-PEDPAL",
+      "start": "After T10-admin-logout-repeat, reuse the invalidated selector before its original deadline",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/admin/select",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-selector"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "REAUTH_REQUIRED"
+          }
+        }
+      },
+      "action": "Discard the selector and repeat administrator sign-in and MFA before selecting again",
+      "issued": "none",
+      "effect": "No new session. The existing PEDPAL session stays active"
+    },
+    {
+      "id": "T10-reselect-PEDSTORE",
+      "start": "After T10-admin-logout-repeat, reuse the invalidated selector before its original deadline",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/admin/select",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-selector"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "REAUTH_REQUIRED"
+          }
+        }
+      },
+      "action": "Discard the selector and repeat administrator sign-in and MFA before selecting again",
+      "issued": "none",
+      "effect": "No new session. The existing PEDPAL session stays active"
+    },
+    {
+      "id": "T10-renew-other-app",
+      "start": "After T10-admin-logout-repeat, renew the existing PEDPAL session with its own credential",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-renew-admin-customer"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "accessToken": "demo-access-admin-customer-2",
+          "refreshToken": "demo-renew-admin-customer-2",
+          "expiresIn": 3600
+        }
+      },
+      "action": "Replace the PEDPAL credentials",
+      "issued": "pair",
+      "effect": "PEDPAL session renewed. PEDSTORE remains closed and the selector stays invalid"
+    },
+    {
+      "id": "T10-reduced",
+      "start": "ADMIN session, independent TECHNICIAN grant removed and one assigned location withdrawn before renewal",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-renew-1"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "accessToken": "demo-access-2",
+          "refreshToken": "demo-renew-2",
+          "expiresIn": 3600
+        }
+      },
+      "action": "Replace both credentials and use only the current scope",
+      "issued": "pair",
+      "effect": "Retain ADMIN only. Inherited work limited to remaining assignment. Other sessions unaffected"
+    },
+    {
+      "id": "T10-last-role",
+      "start": "Final active role removed before renewal. Separate customer session open",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "PEDSTORE",
+          "Authorization": "Bearer demo-renew-1"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 403,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 403,
+          "data": {
+            "outcome": "ACCESS_DENIED"
+          }
+        }
+      },
+      "action": "Stop staff access and discard the unusable staff session",
+      "issued": "none",
+      "effect": "No staff access or new pair. Independent customer session remains usable"
+    },
+    {
+      "id": "T11-outage",
+      "start": "Service unavailable before any state change",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/firebase-login",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 503,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 503,
+          "data": {
+            "outcome": "TEMPORARY_FAILURE"
+          }
+        }
+      },
+      "action": "Keep session and offer retry",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T11-renew-outage",
+      "start": "Service unavailable before any state change",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-renew-1"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 503,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 503,
+          "data": {
+            "outcome": "TEMPORARY_FAILURE"
+          }
+        }
+      },
+      "action": "Keep session and offer retry",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T11-expired",
+      "start": "Confirmed expiry",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-renew-1"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "SESSION_EXPIRED"
+          }
+        }
+      },
+      "action": "Clear only this session and sign in",
+      "issued": "none",
+      "effect": "No change"
+    },
+    {
+      "id": "T11-uncertain",
+      "start": "No response received after dispatching renewal. Consumption cannot be determined",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-renew-1"
+        },
+        "body": null
+      },
+      "response": {
+        "status": null,
+        "body": null,
+        "transport": "TIMEOUT"
+      },
+      "action": "Do not retry the same proof. Sign in again if reconciliation is unavailable",
+      "issued": "none",
+      "effect": "No credentials received. Server state unknown for this session. Other sessions remain usable"
+    },
+    {
+      "id": "T12-login",
+      "start": "Existing Android customer",
+      "request": {
+        "method": "GET",
+        "path": "/api/auth/firebase-login",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "message": "Success",
+          "errorCode": 0,
+          "data": {
+            "registration": {
+              "user": {
+                "userId": "00000000-0000-4000-8000-000000000004",
+                "idNumber": "SYN-004",
+                "name": "Sam",
+                "lastname": "River",
+                "username": "sam@example.invalid",
+                "nickname": "Sam",
+                "applicationName": "PedalPal",
+                "applicationCode": "PEDPAL"
+              },
+              "tokenResponse": {
+                "accessToken": "demo-access-legacy",
+                "refreshToken": "demo-renew-legacy",
+                "expiresIn": 3600
+              }
+            }
+          }
+        }
+      },
+      "action": "Read data.registration",
+      "issued": "pair",
+      "effect": "One PEDPAL session",
+      "receivedAt": "2026-12-19T10:00:00+00:00",
+      "expiresAt": "2026-12-19T11:00:00+00:00"
+    },
+    {
+      "id": "T12-registration",
+      "start": "Existing registration format",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/firebase-registration",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-firebase",
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "person": {
+            "idNumber": "SYN-004",
+            "name": "Sam",
+            "lastname": "River"
+          },
+          "nickname": "Sam"
+        }
+      },
+      "response": {
+        "status": 201,
+        "body": {
+          "message": "Success",
+          "errorCode": 0,
+          "data": {
+            "registration": {
+              "user": {
+                "userId": "00000000-0000-4000-8000-000000000004",
+                "idNumber": "SYN-004",
+                "name": "Sam",
+                "lastname": "River",
+                "username": "sam@example.invalid",
+                "nickname": "Sam",
+                "applicationName": "PedalPal",
+                "applicationCode": "PEDPAL"
+              },
+              "tokenResponse": {
+                "accessToken": "demo-access-legacy-reg",
+                "refreshToken": "demo-renew-legacy-reg",
+                "expiresIn": 3600
+              }
+            }
+          }
+        }
+      },
+      "action": "Read data.registration",
+      "issued": "pair",
+      "effect": "One profile, USER grant and session",
+      "receivedAt": "2026-12-19T10:00:00+00:00",
+      "expiresAt": "2026-12-19T11:00:00+00:00"
+    },
+    {
+      "id": "T12-body-only",
+      "start": "Current Android request without required headers",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "refreshToken": "demo-renew-1"
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "message": "Request could not be completed",
+          "errorCode": 401,
+          "data": {
+            "outcome": "INVALID_CREDENTIALS"
+          }
+        }
+      },
+      "action": "Retry sign-in",
+      "issued": "none",
+      "effect": "No session issued. Missing bearer proof fails before application validation"
+    },
+    {
+      "id": "T12-corrected",
+      "start": "Corrected Android, received 10:00 UTC",
+      "request": {
+        "method": "POST",
+        "path": "/api/auth/refresh",
+        "headers": {
+          "X-Application-Name": "PEDPAL",
+          "Authorization": "Bearer demo-renew-1"
+        },
+        "body": null
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "accessToken": "demo-access-renewed",
+          "refreshToken": "demo-renew-2",
+          "expiresIn": 3600
+        }
+      },
+      "action": "Save expiry 11:00 UTC",
+      "issued": "pair",
+      "effect": "Replace both credentials for PEDPAL only",
+      "receivedAt": "2026-12-19T10:00:00+00:00",
+      "expiresAt": "2026-12-19T11:00:00+00:00"
+    }
+  ],
+  "legacyAndroidExpectation": {
+    "note": "Illustrative client expectation, never a successful service response to the body-only request.",
+    "tokenPath": "data.registration.tokenResponse",
+    "expiryInterpretation": "Absolute timestamp",
+    "example": {
+      "message": "Success",
+      "errorCode": 0,
+      "data": {
+        "registration": {
+          "user": {
+            "userId": "00000000-0000-4000-8000-000000000004",
+            "idNumber": "SYN-004",
+            "name": "Sam",
+            "lastname": "River",
+            "username": "sam@example.invalid",
+            "nickname": "Sam",
+            "applicationName": "PedalPal",
+            "applicationCode": "PEDPAL"
+          },
+          "tokenResponse": {
+            "accessToken": "demo-access-legacy",
+            "refreshToken": "demo-renew-legacy",
+            "expiresIn": 3600
+          }
+        }
+      }
+    }
+  }
+}
